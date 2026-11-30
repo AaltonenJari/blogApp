@@ -3,7 +3,9 @@ import blogService from './services/blogs'
 
 const useUserStore = create((set) => ({
   user: [],
+  users: [],
   setUser: (user) => set({ user }),
+  setUsers: (users) => set({ users }),
 
   actions: {
     getSignedInUser: async () => {
@@ -13,8 +15,20 @@ const useUserStore = create((set) => ({
         set({ user })
         blogService.setToken(user.token)
       }
+    },
+    getAllUsers: async () => {
+      try {
+        const response = await fetch('/api/users')
+        if (!response.ok) {
+          throw new Error('Failed to fetch users')
+        }
+        const data = await response.json()
+        set({ users: data })
+      } catch (error) {
+        console.error('Error fetching users:', error)
+      }
     }
-  }
+  },
 }))
 
 export const setUser = (user) => {
@@ -22,6 +36,8 @@ export const setUser = (user) => {
 }
 export const useUser = () => useUserStore((state) => state.user)
 export const useSetUser = () => useUserStore((state) => state.setUser)
+export const useUsers = () => useUserStore((state) => state.users)
+export const useSetUsers = () => useUserStore((state) => state.setUsers)
 export const useUserActions = () => useUserStore((state) => state.actions)
 
 const useBlogStore = create((set) => ({

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import Login from './components/Login'
 import BlogList from './components/BlogList'
+import UserList from './components/UserList'
 import Notification from './components/notification'
 import {
   Routes, Route, Link, Navigate,
@@ -59,6 +60,11 @@ const App = () => {
             <Button color="inherit" component={Link} to="/blogs" sx={style}>
               Blogs
             </Button>
+
+            <Button color="inherit" component={Link} to="/users" sx={style}>
+              Users
+            </Button>
+
             <Button color="inherit" component={Link} to="/create" sx={style}>
               New Blog
             </Button>
@@ -95,6 +101,7 @@ const App = () => {
           />
           <Route path="/" element={<BlogList />} />
           <Route path="/blogs" element={<BlogList />} />
+          <Route path="/users" element={user ? <UserList /> : <Navigate to="/login" />} />
           <Route path="/create" element={user ? <BlogAdditionForm /> : <Navigate to="/login" />} />
 
           <Route
