@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useUsers } from '../store'
 import { useUserActions } from '../store'
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material'
+import { Link } from 'react-router-dom'
 
 const UserList = () => {
   const { getAllUsers } = useUserActions()
@@ -25,7 +26,11 @@ const UserList = () => {
           <TableBody>
             {users.map((user) => (
               <TableRow key={user.id}>
-                <TableCell>{user.name}</TableCell>
+                <TableCell>
+                  <Link to={`/users/${user.id}`}>
+                    {user.name}
+                  </Link>
+                </TableCell>
                 <TableCell>{user.username}</TableCell>
                 <TableCell>{user.blogs.length}</TableCell>
               </TableRow>

@@ -9,6 +9,7 @@ import {
 } from 'react-router-dom'
 import Blog from './components/Blog'
 import BlogAdditionForm from './components/BlogAdditionForm'
+import UserBlogs from './components/UserBlogs'
 import { Button, Container, AppBar, Toolbar, Box, Typography } from '@mui/material'
 import ErrorBoundary from './ErrorBoundary'
 import { useBlogActions } from './store'
@@ -45,6 +46,8 @@ const App = () => {
   const blog = match
     ? blogs.find(b => b.id === match.params.id)
     : null
+
+  const matchUser = useMatch('/users/:id')
 
   const style = { '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' } }
 
@@ -99,6 +102,16 @@ const App = () => {
               />
             }
           />
+
+          <Route
+            path="/users/:id"
+            element={
+              <UserBlogs
+                userId={matchUser?.params.id}
+              />
+            }
+          />
+
           <Route path="/" element={<BlogList />} />
           <Route path="/blogs" element={<BlogList />} />
           <Route path="/users" element={user ? <UserList /> : <Navigate to="/login" />} />
