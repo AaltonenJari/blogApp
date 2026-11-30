@@ -121,6 +121,19 @@ const Blog = ({ blog, userid }) => {
             remove
           </Button>
         )}
+
+        {blog.comments && blog.comments.length > 0 && (
+          <div>
+            <Typography variant="h5" style={padding}>
+              comments
+            </Typography>
+            <ul>
+              {blog.comments.map((comment, index) => (
+                <li key={index}>{comment}</li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
     </div>
