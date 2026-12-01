@@ -97,6 +97,20 @@ const useBlogStore = create((set) => ({
       } catch (error) {
         throw new Error(`Error deleting blog: ${error.response.data.error}`)
       }
+    },
+    addBlogComment: async (commentObject) => {
+      try {
+        const { blogId, comment } = commentObject
+        const returnedBlog = await blogService.addComment(blogId, comment)
+        set((state) => ({
+          blogs: state.blogs.map((blog) =>
+            blog.id === blogId ? returnedBlog : blog
+          ),
+        }))
+        return returnedBlog
+      } catch (error) {
+        throw new Error(`Error adding a blog comment: ${error.response.data.error}`)
+      }
     }
   },
 

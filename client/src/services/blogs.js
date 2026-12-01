@@ -30,6 +30,11 @@ const update = async (id, newObject) => {
   return response.data
 }
 
+const addComment = async (id, comment) => {
+  const response = await axios.post(`${baseUrl}/${id}/comments`, { comment })
+  return response.data
+}
+
 const remove = async (id) => {
   const config = {
     headers: { Authorization: token }
@@ -42,6 +47,7 @@ const blogService = {
   getAll,
   create,
   update,
+  addComment,
   remove,
   setToken
 }

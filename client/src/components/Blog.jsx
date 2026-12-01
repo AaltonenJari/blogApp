@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { Button, Typography } from '@mui/material'
 import { useBlogActions } from '../store'
 import { useNotificationActions } from '../store'
+import CommentAdditionForm from './CommentAdditionForm'
 
 const Blog = ({ blog, userid }) => {
   const navigate = useNavigate()
@@ -122,11 +123,10 @@ const Blog = ({ blog, userid }) => {
           </Button>
         )}
 
+        <CommentAdditionForm blogId={blog.id} />
+
         {blog.comments && blog.comments.length > 0 && (
           <div>
-            <Typography variant="h5" style={padding}>
-              comments
-            </Typography>
             <ul>
               {blog.comments.map((comment, index) => (
                 <li key={index}>{comment}</li>
