@@ -30,6 +30,28 @@ jobs:
         with:
           path: blogApp
 
+      - name: Verify private repository token
+        env:
+          TESTS_TOKEN: ${{ secrets.BLOG_TESTS_TOKEN }}
+        run: |
+          if [ -z "$TESTS_TOKEN" ]; then
+            echo "BLOG_TESTS_TOKEN is missing or unavailable"
+            exit 1
+          fi
+
+          echo "Token is present"
+
+          status=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -H "Authorization: Bearer $TESTS_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/AaltonenJari/bloglist-tests)
+
+          echo "GitHub API status: $status"
+
+          if [ "$status" != "200" ]; then
+            exit 1
+          fi
+          
       - name: Checkout private tests
         uses: actions/checkout@v7
         with:
