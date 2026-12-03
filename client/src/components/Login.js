@@ -1,28 +1,25 @@
 import { useState } from 'react'
-import blogService from '../services/blogs'
 import loginService from '../services/login'
 import LoginForm from './LoginForm'
 import { useNotificationActions } from '../store'
+import { useUserActions } from '../store'
 
-const Login = ({ setUser })  => {
+const Login = ()  => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const { setNotificationMessage, setNotificationStatus } = useNotificationActions(state => ({
     setNotificationMessage: state.setNotificationMessage,
     setNotificationStatus: state.setNotificationStatus
   }))
+  const { saveSignedInUser } = useUserActions()
 
   const handleLogin = async event => {
     event.preventDefault()
     try {
       const user = await loginService.login({ username, password })
 
-      window.localStorage.setItem(
-        'loggedNoteappUser', JSON.stringify(user)
-      )
+      saveSignedInUser(user)
 
-      blogService.setToken(user.token)
-      setUser(user)
       setUsername('')
       setPassword('')
     } catch {

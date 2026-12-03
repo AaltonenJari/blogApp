@@ -22,18 +22,16 @@ const App = () => {
   const blogs = useBlogs()
   const { initialize } = useBlogActions()
   const user = useUser()
-  const { getSignedInUser } = useUserActions()
+  const { getSignedInUser, removeSignedInUser } = useUserActions()
 
   useEffect(() => {
     getSignedInUser()
   }, [getSignedInUser])
 
   const handleLogout = () => {
-    window.localStorage.removeItem('loggedNoteappUser')
-    setUser(null)
+    removeSignedInUser()
     navigate('/')
   }
-
   const padding = {
     padding: 5
   }
@@ -47,8 +45,6 @@ const App = () => {
     ? blogs.find(b => b.id === match.params.id)
     : null
 
-  const matchUser = useMatch('/users/:id')
-
   const style = { '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' } }
 
   return (
@@ -56,32 +52,32 @@ const App = () => {
       <AppBar position="static">
         <Toolbar>
           <Typography variant="h6" style={padding}>
-            Blog App
+            blog app
           </Typography>
 
           <Box sx={{ ml: 'auto' }}>
-            <Button color="inherit" component={Link} to="/blogs" sx={style}>
-              Blogs
+            <Button color="inherit" component={Link} to="/" sx={style}>
+              blogs
             </Button>
 
             <Button color="inherit" component={Link} to="/users" sx={style}>
-              Users
+              users
             </Button>
 
             <Button color="inherit" component={Link} to="/create" sx={style}>
-              New Blog
+              new blog
             </Button>
 
             {!user && (
               <Button color="inherit" component={Link} to="/login" sx={style}>
-                Login
+                login
               </Button>
             )}
 
             {user && (
               <span style={padding}>
                 <Button color="inherit" onClick={() => handleLogout()} sx={style}>
-                  Logout
+                  logout
                 </Button>
               </span>
             )}
@@ -105,11 +101,7 @@ const App = () => {
 
           <Route
             path="/users/:id"
-            element={
-              <UserBlogs
-                userId={matchUser?.params.id}
-              />
-            }
+            element={<UserBlogs />}
           />
 
           <Route path="/" element={<BlogList />} />
