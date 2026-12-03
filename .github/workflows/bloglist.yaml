@@ -1,0 +1,64 @@
+
+name: bloglist tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout blogApp
+        uses: actions/checkout@v7
+        with:
+          path: blogApp
+
+      - name: Checkout private tests
+        uses: actions/checkout@v7
+        with:
+          repository: AaltonenJari/bloglist-tests
+          token: ${{ secrets.BLOG_TESTS_TOKEN }}
+          path: bloglist-tests
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install application dependencies
+        run: |
+          npm install --prefix blogApp/server
+          npm install --prefix blogApp/client
+
+      - name: Install test dependencies
+        working-directory: bloglist-tests
+        run: npm install
+
+      - name: Install Playwright Chromium
+        working-directory: bloglist-tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        working-directory: bloglist-tests
+        env:
+          CI: true
+          TEST_MONGODB_URI: mongodb://127.0.0.1:27017/bloglist-test
+        run: npm test
