@@ -37,8 +37,4 @@ if (process.env.NODE_ENV === 'test') {
 app.use(middleware.unknownEndpoint)
 app.use(middleware.errorHandler)
 
-console.log('NODE_ENV:', process.env.NODE_ENV)
-console.log('TEST_MONGODB_URI exists:', !!process.env.TEST_MONGODB_URI)
-console.log('MONGODB_URI:', MONGODB_URI)
-
 module.exports = app
