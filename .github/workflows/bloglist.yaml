@@ -83,4 +83,5 @@ jobs:
         env:
           CI: true
           TEST_MONGODB_URI: mongodb://127.0.0.1:27017/bloglist-test
+          SECRET: ${{ secrets.SECRET }}
         run: npm test
