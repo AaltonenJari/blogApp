@@ -1,6 +1,11 @@
 const express = require('express')
 const mongoose = require('mongoose')
 const config = require('./utils/config')
+
+console.log('NODE_ENV:', process.env.NODE_ENV)
+console.log('TEST_MONGODB_URI exists:', !!process.env.TEST_MONGODB_URI)
+console.log('MONGODB_URI from config:', config.MONGODB_URI)
+
 const logger = require('./utils/logger')
 const middleware = require('./utils/middleware')
 const blogsRouter = require('./controllers/blogs')
